@@ -8,27 +8,21 @@ The S905X4 is a 64-bit SoC, but the original KM6 Android environment was 32-bit.
 **Development target:** genuine ARM64-only AOSP, not a modified slimBOX image.  
 **Release status:** **no installable firmware**.
 
-## Latest state — 16 November 2026
+## Latest state — 27 December 2026
 
-Android 14 is running on the physical KM6 through a temporary RAM boot with system images served by the development computer over NBD. It reaches a natural `sys.boot_completed=1` and has run `zygote64`, `system_server`, SystemUI and Leanback HOME. The later boot experiment reported **219 Binder services**.
+The KM6 has already booted **native ARM64 Android 14 on real hardware**. In the earlier test, the box booted from RAM and loaded system images over the network from a development PC (NBD). Android reached `sys.boot_completed=1` with `zygote64`, `system_server`, SystemUI and Leanback HOME. That run also exposed a launcher rendering crash.
 
-That does **not** mean the TV interface is usable. Leanback currently hits a `libhwui` RenderThread abort. Linux 6.18.55 also cannot enumerate the internal eMMC: CMD0–CMD2 complete but CMD3 times out. These are the two immediate investigations.
+The goal now is to reproduce the graphical boot reliably and capture two measurements during the same boot. **The latest attempt stopped before Android 14 started.** The box returned to stock Android 11 during the recovery rehearsal, but the recovery log omitted the kernel version needed to verify that return. The script has been corrected. A successful rerun is still pending.
 
-| Area | Known result | Open issue |
-| --- | --- | --- |
-| Android 14 / ARM64 | Physical `init`, Zygote, framework and boot-complete | Release configuration, stability |
-| Display/GPU | Panfrost/Mesa, HDMI DRM/KMS 1080p60, Composer3/SurfaceFlinger exercised | HWUI launcher crash |
-| Internal eMMC | MMC initialization begins | CMD3 response timeout |
-| Media, audio and remote | Hardware capability exists on stock device | Android 14 HAL/driver tests still needed |
-| Recovery | Existing Android 11 still boots; 12 backup sets verified | Independent Android 14 install/rollback not tested |
+The local release checklist now covers checks 151–160. Three remain open: reproducing the physical test launch, verifying the Codec2 component lifecycle and building a reproducible release package. There is no firmware image to install yet.
 
-[Exact status](docs/STATUS.md) · [Bring-up history](docs/BRINGUP.md) · [eMMC notes](docs/EMMC.md) · [Graphics notes](docs/GRAPHICS.md)
+[December test results and release checklist](docs/STATUS.md) · [Bring-up history](docs/BRINGUP.md) · [eMMC notes](docs/EMMC.md) · [Graphics notes](docs/GRAPHICS.md)
 
 ## The work
 
 The port started with an audit of the bootloader, partition layout and device trees. That led to AOSP product builds, Linux 6.18.55 bring-up, Android `init` and framework debugging, Panfrost/DRM integration, and finally physical Android test boots over NBD. The current problems are specific, reproducible failures rather than a missing Android build.
 
-The development has reached **Stage 56** locally. The latest reported checkpoint is **`2e06096`** (a local commit, not a commit in this GitHub repo). See the [dated lab record](docs/BRINGUP.md) and [test notes](docs/TESTING.md); a stage count is not a completion percentage.
+Stage 56 was the November checkpoint. The [dated lab record](docs/BRINGUP.md) and [test notes](docs/TESTING.md) preserve that earlier work.
 
 ## What is here
 
