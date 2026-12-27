@@ -1,0 +1,19 @@
+--- a/drivers/thermal/amlogic_thermal.c
++++ b/drivers/thermal/amlogic_thermal.c
+@@ -257,6 +257,16 @@
+ 		.compatible = "amlogic,s4-cpu-thermal",
+ 		.data = &amlogic_thermal_s4_cpu_param,
+ 	},
++	/* SC2 uses the same TS controller layout as G12A (proven on KM6 by
++	 * the Stage 11 physical boot: cpu 43.2 C / ddr 43.8 C). */
++	{
++		.compatible = "amlogic,sc2-cpu-thermal",
++		.data = &amlogic_thermal_g12a_cpu_param,
++	},
++	{
++		.compatible = "amlogic,sc2-ddr-thermal",
++		.data = &amlogic_thermal_g12a_ddr_param,
++	},
+ 	{ /* sentinel */ }
+ };
+ MODULE_DEVICE_TABLE(of, of_amlogic_thermal_match);

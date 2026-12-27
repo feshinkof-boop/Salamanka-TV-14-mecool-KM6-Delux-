@@ -1,0 +1,11 @@
+--- a/drivers/clk/meson/sc2.c
++++ b/drivers/clk/meson/sc2.c
+@@ -5425,7 +5425,7 @@
+ 		[CLKID_25M_CLK_DIV]		= &sc2_25M_clk_div.hw,
+ 		[CLKID_25M_CLK_GATE]		= &sc2_25M_clk_gate.hw,
+ 
+-		[CLKID_VID_PLL]			= &sc2_vid_pll_div.hw,
++		[CLKID_VID_PLL_DIV]		= &sc2_vid_pll_div.hw,
+ 		[CLKID_VID_PLL_MUX]		= &sc2_vid_pll_sel.hw,
+ 		[CLKID_VID_PLL]			= &sc2_vid_pll.hw,
+ 		[CLKID_VCLK_MUX]		= &sc2_vclk_sel.hw,
